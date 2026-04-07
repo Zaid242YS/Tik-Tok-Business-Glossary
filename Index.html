@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMPA TikTok Competitive Intelligence Dashboard — v5 April 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1a1a1a;font-size:13px;line-height:1.5;background:#f4f4f1;padding:1.5rem}
+
+/* ── MASTHEAD ── */
+.masthead{background:#0D1B2A;border-radius:10px;padding:1.75rem 2rem 1.5rem;margin-bottom:1.5rem}
+.mh-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px}
+.mh-top h1{font-size:18px;font-weight:600;color:#fff;letter-spacing:0.01em;margin-bottom:4px}
+.mh-sub{font-size:12px;color:rgba(255,255,255,0.45)}
+.mh-div{height:0.5px;background:rgba(255,255,255,0.1);margin:1rem 0}
+.mh-meta{display:flex;flex-wrap:wrap;gap:1.75rem}
+.mm .ml{display:block;font-size:10px;color:rgba(255,255,255,0.32);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:3px}
+.mm .mv{font-size:12px;color:rgba(255,255,255,0.78);font-weight:500}
+.mh-stamp{font-size:10px;color:rgba(255,255,255,0.28);white-space:nowrap;padding-top:3px}
+
+/* ── KPI CARDS ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.5rem}
+.kc{background:#fff;border:0.5px solid #d8d8d4;border-radius:8px;padding:14px 16px}
+.kc.gold{border-left:3px solid #C9A84C;border-radius:0 8px 8px 0}
+.kv{font-size:26px;font-weight:600;line-height:1;margin-bottom:5px}
+.kl{font-size:11px;color:#6b6b68;line-height:1.45}
+
+/* ── FILTERS ── */
+.fb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:1.25rem}
+.fb select,.fb input{font-size:12px;padding:7px 10px;border-radius:7px;border:1px solid #ccc;background:#fff;color:#1a1a1a;outline:none}
+.fb select:focus,.fb input:focus{border-color:#185FA5}
+.fb select{min-width:175px}
+.fb input{flex:1;min-width:210px}
+
+/* ── SECTION HEADERS ── */
+.sec{margin-bottom:2rem}
+.sh{display:flex;align-items:center;gap:8px;padding:10px 14px 10px 16px;background:#eeeeed;border-radius:0 8px 8px 0;border-left:3px solid #888}
+.sh.tbmpa{border-left-color:#C9A84C}
+.sh.t1{border-left-color:#185FA5}
+.sh.t2{border-left-color:#0F6E56}
+.sh.t3{border-left-color:#534AB7}
+.st{font-size:13px;font-weight:600;color:#1a1a1a}
+.sd{font-size:11px;color:#6b6b68;margin-left:6px}
+.sc{margin-left:auto;font-size:11px;color:#6b6b68;white-space:nowrap}
+
+/* ── TABLE ── */
+.ts{overflow-x:auto;border:0.5px solid #d8d8d4;border-top:none;border-radius:0 0 8px 8px;margin-bottom:0;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:920px}
+thead th{background:#f4f4f1;font-size:10.5px;font-weight:600;color:#6b6b68;letter-spacing:0.04em;text-transform:uppercase;padding:9px 12px;text-align:left;border-bottom:0.5px solid #d8d8d4;white-space:nowrap}
+tbody td{padding:11px 12px;border-bottom:0.5px solid #ebebea;vertical-align:top;font-size:12px;line-height:1.55;color:#1a1a1a}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#fafaf8}
+.br td{background:#fafdf6}
+.br td:first-child{border-left:2px solid #C9A84C}
+
+/* ── PRODUCT CELL ── */
+.pn{font-weight:600;font-size:13px;display:block;margin-bottom:4px;color:#1a1a1a}
+.url-row{display:flex;flex-direction:column;gap:4px}
+.lnk{font-size:11px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:2px 0}
+.lnk:hover{text-decoration:underline}
+.lnk.primary{color:#185FA5}
+.lnk.support{color:#534AB7}
+.lnk .utag{font-size:9.5px;font-weight:600;padding:2px 6px;border-radius:8px;white-space:nowrap;flex-shrink:0}
+.lnk.primary .utag{background:#deeaf8;color:#0C447C}
+.lnk.support .utag{background:#e9e8fc;color:#3C3489}
+
+/* ── PILLS ── */
+.pill{display:inline-block;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:12px;white-space:nowrap;line-height:1.5}
+.p-high{background:#fde8e8;color:#991f1f}
+.p-mid{background:#fef3dc;color:#7a4400}
+.p-low{background:#e4f4da;color:#2d6012}
+.p-own{background:#f5e6c4;color:#7D5F1A}
+.p-free{background:#deeaf8;color:#0C447C}
+.p-paid{background:#e9e8fc;color:#3C3489}
+.p-freem{background:#d8f0e5;color:#0F5E38}
+.p-otp{background:#f5e6c4;color:#7D5F1A}
+
+/* ── TEXT CELLS ── */
+.pc{font-size:11.5px}
+.pc .tx{font-size:10.5px;color:#6b6b68;margin-top:4px}
+.mu{font-size:11.5px;color:#4a4a47;line-height:1.6}
+.mu.highlight{color:#1a1a1a;font-weight:500}
+
+/* ── FOOTER ── */
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:1rem;border-top:0.5px solid #d8d8d4;margin-top:0.5rem}
+.fn{font-size:11px;color:#6b6b68;flex:1;min-width:120px}
+.ab{font-size:12px;padding:7px 16px;border-radius:7px;border:1px solid #ccc;background:#fff;color:#4a4a47;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.ab:hover{background:#f0f0ee;color:#1a1a1a;border-color:#999}
+.ab.primary{background:#0D1B2A;color:#C9A84C;border-color:#0D1B2A}
+.ab.primary:hover{background:#1a2f46}
+
+/* ── PRINT ── */
+@media print{
+  body{background:#fff;padding:0}
+  .fb,.fbar{display:none}
+  .sec{page-break-inside:avoid}
+  .masthead{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  body{padding:0.75rem}
+  .mh-meta{gap:1rem}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     MASTHEAD
+══════════════════════════════════════════ -->
+<div class="masthead">
+  <div class="mh-top">
+    <div>
+      <h1>TikTok Creator Monetization — Competitive Intelligence Dashboard</h1>
+      <div class="mh-sub">Balanced Middle Path Academy, LLC &nbsp;·&nbsp; Creed-to-Commerce Product Strategy</div>
+    </div>
+    <div class="mh-stamp">Version 5 &nbsp;·&nbsp; April 2026</div>
+  </div>
+  <div class="mh-div"></div>
+  <div class="mh-meta">
+    <div class="mm"><span class="ml">Scope</span><span class="mv">TikTok monetization tools, digital storefronts &amp; creator education</span></div>
+    <div class="mm"><span class="ml">Prepared for</span><span class="mv">Prof. Zaid Ansari, Principal Consultant &amp; Founder, BMPA</span></div>
+    <div class="mm"><span class="ml">URL standard</span><span class="mv">Primary homepage + official support / resource link per entry</span></div>
+    <div class="mm"><span class="ml">Data current</span><span class="mv">April 2026</span></div>
+    <div class="mm"><span class="ml">Methodology</span><span class="mv">Creed-to-Commerce™ competitive benchmarking framework</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     KPI CARDS
+══════════════════════════════════════════ -->
+<div class="kpi-grid">
+  <div class="kc"><div class="kv" id="k-tot" style="color:#1a1a1a">—</div><div class="kl">Competitors tracked</div></div>
+  <div class="kc"><div class="kv" id="k-hi" style="color:#991f1f">—</div><div class="kl">High-threat competitors</div></div>
+  <div class="kc"><div class="kv" id="k-md" style="color:#7a4400">—</div><div class="kl">Medium-threat competitors</div></div>
+  <div class="kc"><div class="kv" id="k-lo" style="color:#2d6012">—</div><div class="kl">Low-threat competitors</div></div>
+  <div class="kc"><div class="kv" id="k-fr" style="color:#185FA5">—</div><div class="kl">Free or freemium competitors</div></div>
+  <div class="kc gold"><div class="kv" style="color:#C9A84C">1</div><div class="kl">Halal/Islamic-focused product — BMPA, uncontested niche</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     FILTERS
+══════════════════════════════════════════ -->
+<div class="fb">
+  <select id="fCat">
+    <option value="">All categories</option>
+    <option value="t1">Tier 1 — TikTok native tools</option>
+    <option value="t2">Tier 2 — Digital storefronts</option>
+    <option value="t3">Tier 3 — Creator education</option>
+  </select>
+  <select id="fThr">
+    <option value="">All threat levels</option>
+    <option value="High">High</option>
+    <option value="Medium">Medium</option>
+    <option value="Low">Low</option>
+  </select>
+  <select id="fPri">
+    <option value="">All pricing models</option>
+    <option value="free">Free</option>
+    <option value="freemium">Freemium</option>
+    <option value="paid">Paid / subscription</option>
+    <option value="otp">One-time purchase</option>
+  </select>
+  <input id="fSrch" type="text" placeholder="Search by product, feature, or keyword…">
+  <button class="ab" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CONTENT
+══════════════════════════════════════════ -->
+<div id="content"></div>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<div class="fbar">
+  <span class="fn" id="rowNote">Loading…</span>
+  <span style="font-size:11px;color:#999">Balanced Middle Path Academy, LLC &nbsp;·&nbsp; Creed-to-Commerce™ &nbsp;·&nbsp; thebalancedmiddlepathacademy.com &nbsp;·&nbsp; April 2026</span>
+</div>
+
+<script>
+const SECS = [
+  { id:'bmpa', label:'BMPA product — your reference benchmark', desc:'Proprietary Creed-to-Commerce™ digital product', cls:'tbmpa' },
+  { id:'t1',   label:'Tier 1 — TikTok native monetization tools', desc:'The programs and infrastructure your roadmap manual educates creators about', cls:'t1' },
+  { id:'t2',   label:'Tier 2 — Digital product storefronts', desc:'Platforms where creators sell guides and digital products like yours', cls:'t2' },
+  { id:'t3',   label:'Tier 3 — Creator education platforms', desc:'Indirect competitors for creator learning and course spend', cls:'t3' },
+];
+
+const DATA = [
+  {
+    cat:'bmpa', product:'BMPA TikTok Monetization App + Roadmap Manual',
+    url:'https://thebalancedmiddlepathacademy.com', uL:'thebalancedmiddlepathacademy.com',
+    sup:'https://payhip.com/BalancedMiddlePath', supL:'payhip.com/BalancedMiddlePath', supTag:'Store',
+    pm:'otp', pL:'One-time purchase', pp:'p-otp', tx:'0% (Payhip / Gumroad platform fee only)',
+    ti:'Native — dedicated TikTok monetization roadmap with ongoing business sphere update intelligence',
+    st:'Only Halal/Islamic-aligned TikTok monetization guide on the market. One-time pricing eliminates subscription fatigue. Creed-to-Commerce™ methodology is proprietary IP. Prof. Ansari\'s 30+ years of institutional expertise is an unmatched authority signal.',
+    gp:'Brand awareness pipeline under development. Requires structured TikTok policy monitoring process to keep roadmap current and accurate.',
+    th:'Own product', tp:'p-own',
+    nt:'KEY DIFFERENTIATOR: Zero direct competitors serve the Islamic/Halal creator economy on TikTok. Target markets: English-speaking Muslim creators in US, UK, AU, CA and Global South entrepreneurs.'
+  },
+  {
+    cat:'t1', product:'TikTok Studio',
+    url:'https://studio.tiktok.com', uL:'studio.tiktok.com',
+    sup:'https://support.tiktok.com/en/using-tiktok/creating-videos/creator-tools-on-tiktok', supL:'support.tiktok.com → Creator Tools', supTag:'Support',
+    pm:'free', pL:'Free', pp:'p-free', tx:'None',
+    ti:'First-party official analytics and monetization hub',
+    st:'Official source of truth; always updated first; most accurate metrics; free for all creators.',
+    gp:'No educational roadmap or policy update alerts. 60-day analytics data window. No guidance for new creators on how to qualify.',
+    th:'High', tp:'p-high',
+    nt:'Primary dashboard all TikTok creators use. Your roadmap manual is a complementary education layer on top of what TikTok Studio provides.'
+  },
+  {
+    cat:'t1', product:'TikTok Creator Rewards Program',
+    url:'https://www.tiktok.com/creator-academy/en/articles/monetize/creator-rewards', uL:'tiktok.com/creator-academy',
+    sup:'https://support.tiktok.com/en/business-and-creator/creator-rewards-program', supL:'support.tiktok.com → Creator Rewards', supTag:'Support',
+    pm:'free', pL:'Free to join', pp:'p-free', tx:'RPM revenue share (platform-set)',
+    ti:'Native in-app enrollment via TikTok Studio monetization tab',
+    st:'Primary in-app payout; up to 20× more than deprecated Creator Fund. Largest creator base on any platform.',
+    gp:'Policy changes communicated poorly. No niche or Halal guidance. Confusing for new and Global South creators — exactly the gap your roadmap fills.',
+    th:'High', tp:'p-high',
+    nt:'Pays $0.40–$1.50 per 1K qualified views (2026). Eligible: US, UK, Germany, Japan, South Korea, France, Mexico, Brazil. Creator Fund officially retired.'
+  },
+  {
+    cat:'t1', product:'TikTok Shop Affiliate',
+    url:'https://shop.tiktok.com/business/en/affiliate', uL:'shop.tiktok.com/business/en/affiliate',
+    sup:'https://support.tiktok.com/en/business-and-creator', supL:'support.tiktok.com → Business & Creator', supTag:'Support',
+    pm:'free', pL:'Free', pp:'p-free', tx:'Commission per sale (seller-set, varies)',
+    ti:'Fully in-app — product tags, live shopping, in-stream commissions',
+    st:'No follower minimum. Fastest-growing TikTok revenue stream in 2026. Immediate monetization path available to any creator.',
+    gp:'Overwhelming for new creators with no roadmap. Zero Islamic/Halal product category guidance. Complex commission structures.',
+    th:'High', tp:'p-high',
+    nt:'TikTok affiliate market projected at $2.5B globally by 2026. Your roadmap manual is a direct enabler for creators trying to activate this program.'
+  },
+  {
+    cat:'t1', product:'TikTok One (Creator Marketplace)',
+    url:'https://www.tiktok.com/business/en/tiktok-one', uL:'tiktok.com/business → TikTok One',
+    sup:'https://support.tiktok.com/en/business-and-creator/tiktok-one', supL:'support.tiktok.com → TikTok One', supTag:'Support',
+    pm:'free', pL:'Free', pp:'p-free', tx:'None (brand-to-creator negotiated)',
+    ti:'Native — verified analytics for brand-creator deal matching and collaboration',
+    st:'Verified analytics build brand trust. Brand deals typically out-earn Creator Rewards for mid-tier creators. Includes Creative Center and Creative Exchange.',
+    gp:'No Islamic creator category. Selective access. No onboarding roadmap for new or Global South creators.',
+    th:'Medium', tp:'p-mid',
+    nt:'Rebranded from Creator Marketplace to TikTok One (2025). Eligibility: 10K followers, 1K views/30 days, 3 posts/30 days, 18+, account in good standing.'
+  },
+  {
+    cat:'t1', product:'TikTok LIVE Gifts & Series',
+    url:'https://www.tiktok.com/live/creators/en-US', uL:'tiktok.com/live/creators',
+    sup:'https://support.tiktok.com/en/live-gifts-wallet/tiktok-live/live-gifts-on-tiktok', supL:'support.tiktok.com → LIVE Gifts', supTag:'Support',
+    pm:'free', pL:'Free', pp:'p-free', tx:'TikTok retains 50% of all gift value',
+    ti:'Native — real-time in-stream gifting + Series paywall content delivery',
+    st:'Real-time fan monetization. Series allows up to 80-video paywall priced $0.99–$189.99. TikTok-Cameo integration launched April 2026.',
+    gp:'Creator retains only 50% of gift value. No beginner roadmap. No Islamic LIVE content framework. Series is widely underutilized.',
+    th:'Medium', tp:'p-mid',
+    nt:'Series payments: support.tiktok.com/en/business-and-creator/tiktok-series/payments-on-series. LIVE Gifts require 18+, 1K followers. Diamonds convertible to cash.'
+  },
+  {
+    cat:'t2', product:'Stan Store',
+    url:'https://stan.store', uL:'stan.store',
+    sup:'https://help.stan.store', supL:'help.stan.store', supTag:'Help Center',
+    pm:'paid', pL:'$29/mo Creator | $99/mo Pro', pp:'p-paid', tx:'0% on all plans',
+    ti:'Strong — mobile-first storefront purpose-built for TikTok bio link traffic',
+    st:'Zero transaction fees. Most widely recommended TikTok creator storefront in 2026. Supports digital products, courses, coaching, memberships. Auto-delivers files and upsells.',
+    gp:'Monthly subscription ongoing cost. No Islamic/niche creator features. No TikTok update roadmap or policy intelligence product.',
+    th:'High', tp:'p-high',
+    nt:'Top TikTok storefront recommendation in 2026 creator community. BMPA roadmap manual is an ideal Stan Store product type. 14-day free trial available.'
+  },
+  {
+    cat:'t2', product:'Beacons.ai',
+    url:'https://beacons.ai', uL:'beacons.ai',
+    sup:'https://help.beacons.ai', supL:'help.beacons.ai', supTag:'Help Center',
+    pm:'freemium', pL:'Free (9% fee) | $8/mo Pro | $25/mo Store Pro', pp:'p-freem', tx:'9% free tier; 0% paid plans',
+    ti:'Strong — link-in-bio, brand deal tracker, AI-powered product copy tools',
+    st:'AI-generated product descriptions and emails. Brand deal tracker built in. $8/mo Pro removes all fees. Widely used by TikTok creators.',
+    gp:'2-star Trustpilot rating signals UX friction. No TikTok monetization roadmap. No Islamic creator features.',
+    th:'High', tp:'p-high',
+    nt:'Fast-moving AI-powered tool. BMPA roadmap could also be sold through Beacons as a digital download — dual-channel distribution strategy.'
+  },
+  {
+    cat:'t2', product:'Linktree',
+    url:'https://linktr.ee', uL:'linktr.ee',
+    sup:'https://help.linktree.io', supL:'help.linktree.io', supTag:'Help Center',
+    pm:'freemium', pL:'Free | $5–$24/mo', pp:'p-freem', tx:'0%–12% depending on plan',
+    ti:'Basic — link aggregator with Linktree Shops digital product add-on',
+    st:'Highest global name recognition among creators. 1,000+ integrations. Established free tier used by most TikTok creators as their first bio tool.',
+    gp:'Not purpose-built for TikTok monetization strategy. Limited monetization depth vs Stan/Beacons. No creator roadmap or update intelligence.',
+    th:'Medium', tp:'p-mid',
+    nt:'BMPA roadmap manual can be distributed via Linktree as a top-priority bio link. Functions as distribution channel, not direct educational competitor.'
+  },
+  {
+    cat:'t2', product:'Gumroad',
+    url:'https://gumroad.com', uL:'gumroad.com',
+    sup:'https://help.gumroad.com', supL:'help.gumroad.com', supTag:'Help Center',
+    pm:'free', pL:'Free ($0/mo)', pp:'p-free', tx:'10% per sale (flat rate)',
+    ti:'Bio link only — no native TikTok integration',
+    st:'Zero monthly cost. Built-in discover marketplace drives organic product traffic. Battle-tested setup used by hundreds of thousands of creators worldwide.',
+    gp:'10% fee erodes margin at volume. No TikTok-native tools. No monetization roadmap or update intelligence product.',
+    th:'Low', tp:'p-low',
+    nt:'Widely used by Muslim creators globally for ebook and guide sales. Good distribution channel for BMPA roadmap. Payhip offers a lower-fee alternative.'
+  },
+  {
+    cat:'t2', product:'Payhip',
+    url:'https://payhip.com', uL:'payhip.com',
+    sup:'https://help.payhip.com', supL:'help.payhip.com', supTag:'Help Center',
+    pm:'freemium', pL:'Free (5% fee) | $29/mo Plus | $99/mo Pro', pp:'p-freem', tx:'5% free; 2% Plus; 0% Pro',
+    ti:'Bio link only — no native TikTok integration',
+    st:'Lower fee than Gumroad. Strong EU VAT and international compliance. Built-in affiliate program on all plans. Mobile-optimized checkout.',
+    gp:'No TikTok-native tools. No monetization roadmap or update intelligence product.',
+    th:'Low', tp:'p-low',
+    nt:'Currently used by BMPA for digital product sales. Strong for UK, UAE, MY, CA, AU Muslim creator audiences. Primary recommended distribution channel for BMPA roadmap.'
+  },
+  {
+    cat:'t3', product:'Udemy (TikTok Monetization Courses)',
+    url:'https://www.udemy.com', uL:'udemy.com',
+    sup:'https://support.udemy.com', supL:'support.udemy.com', supTag:'Support',
+    pm:'otp', pL:'$9.99–$199.99 per course', pp:'p-otp', tx:'Udemy retains 50–75% of revenue',
+    ti:'Indirect — TikTok monetization is an active course topic category on Udemy marketplace',
+    st:'Massive built-in marketplace audience. Multiple TikTok marketing and monetization courses available. No monthly cost to learners.',
+    gp:'Creator earns only 25–50% of revenue. Content becomes commoditized in open marketplace. No Islamic/Halal focus. No ongoing roadmap update feature.',
+    th:'High', tp:'p-high',
+    nt:'Direct content competitor. BMPA differentiates via Halal framing, Creed-to-Commerce™ IP, 100% margin control on own platform, and ongoing update intelligence.'
+  },
+  {
+    cat:'t3', product:'Kajabi',
+    url:'https://kajabi.com', uL:'kajabi.com',
+    sup:'https://help.kajabi.com', supL:'help.kajabi.com', supTag:'Help Center',
+    pm:'paid', pL:'$69–$199/mo', pp:'p-paid', tx:'0% on all plans',
+    ti:'Indirect — TikTok bio link routes audience to Kajabi course or product page',
+    st:'All-in-one platform: courses, email, community, website, coaching, podcasts. Zero transaction fees. Enterprise-grade creator business infrastructure.',
+    gp:'Expensive entry point ($69/mo minimum) for emerging creators. No TikTok-native integration. No Islamic or niche creator framework.',
+    th:'Medium', tp:'p-mid',
+    nt:'Best for established creator-educators with consistent revenue. BMPA could migrate roadmap to Kajabi course format at scale. Payhip/Stan Store more appropriate at current stage.'
+  },
+  {
+    cat:'t3', product:'Teachable',
+    url:'https://teachable.com', uL:'teachable.com',
+    sup:'https://support.teachable.com', supL:'support.teachable.com', supTag:'Support',
+    pm:'freemium', pL:'Free (10%+$1 tx) | $29/mo Basic | $99/mo Pro', pp:'p-freem', tx:'10%+$1 free plan; 0% paid plans',
+    ti:'Indirect — external funnel or bio link routes TikTok audience to Teachable course',
+    st:'Creator-first platform. 150K+ creators, $500M+ earned by instructors. Easy setup. Supports courses, coaching, and digital products.',
+    gp:'No Android app. High fees on free plan. No TikTok-native integration. No Islamic creator niche features.',
+    th:'Medium', tp:'p-mid',
+    nt:'Used by creators building TikTok monetization courses. BMPA could add Teachable video modules to the roadmap manual over time, evolving it into a full course product.'
+  },
+  {
+    cat:'t3', product:'Thinkific',
+    url:'https://thinkific.com', uL:'thinkific.com',
+    sup:'https://support.thinkific.com', supL:'support.thinkific.com', supTag:'Support',
+    pm:'freemium', pL:'Free | $49/mo Basic | $99/mo Start | $199/mo Grow', pp:'p-freem', tx:'0% on all plans',
+    ti:'Indirect — TikTok bio link to Thinkific course landing page',
+    st:'Zero transaction fees on all tiers including free plan. Solid course builder. Good analytics and student progress tracking. iOS and Android apps included.',
+    gp:'Weaker community and engagement features than Kajabi. No TikTok-native integration. No Islamic creator framework.',
+    th:'Low', tp:'p-low',
+    nt:'Good option if BMPA expands roadmap into a full structured course format at scale. Zero tx fees make it financially attractive for high-volume course sales.'
+  },
+  {
+    cat:'t3', product:'InfluenceFlow (Creator Resource Hub)',
+    url:'https://influenceflow.io', uL:'influenceflow.io',
+    sup:'https://influenceflow.io/resources', supL:'influenceflow.io/resources', supTag:'Resource Hub',
+    pm:'free', pL:'Free', pp:'p-free', tx:'None',
+    ti:'Moderate — TikTok-specific monetization guides, media kit, and rate card tools',
+    st:'Completely free. TikTok-specific monetization requirement guides. Media kit PDF generator and rate card builder for brand deal preparation.',
+    gp:'Lightweight and surface-level. No comprehensive roadmap. No Islamic/Halal content. No ongoing update intelligence feature.',
+    th:'Low', tp:'p-low',
+    nt:'Free competitor in TikTok creator education space. BMPA differentiates through comprehensive Halal-framed roadmap, Creed-to-Commerce™ methodology, and scholarly authority.'
+  },
+  {
+    cat:'t3', product:'Miraflow AI',
+    url:'https://miraflow.ai', uL:'miraflow.ai',
+    sup:'https://miraflow.ai/blog', supL:'miraflow.ai/blog', supTag:'Resource Blog',
+    pm:'freemium', pL:'Freemium', pp:'p-freem', tx:'None',
+    ti:'Strong — idea to TikTok-ready video in a single browser-based AI workflow',
+    st:'Reduces content production time by 60–70%. Google Veo 3.1 integration. AI avatars in 80+ languages. Single-workflow from script to published asset.',
+    gp:'New entrant (2024–2026). No structured monetization roadmap or policy update intelligence. Not education-focused.',
+    th:'Medium', tp:'p-mid',
+    nt:'Cited in April 2026 TikTok monetization analysis. BMPA roadmap could reference Miraflow as a recommended creator production tool — cross-promotional opportunity.'
+  },
+];
+
+function lnk(u, l, cls, tag) {
+  return `<a href="${u}" target="_blank" rel="noopener" class="lnk ${cls}"><span class="utag">${tag}</span>${l}</a>`;
+}
+
+function rowHTML(r) {
+  return `<tr class="${r.cat === 'bmpa' ? 'br' : ''}">
+    <td style="min-width:165px">
+      <span class="pn">${r.product}</span>
+      <div class="url-row">
+        ${lnk(r.url, r.uL, 'primary', 'Homepage')}
+        ${lnk(r.sup, r.supL, 'support', r.supTag)}
+      </div>
+    </td>
+    <td style="min-width:125px">
+      <div class="pc">
+        <span class="pill ${r.pp}">${r.pL}</span>
+        <div class="tx">Tx fee: ${r.tx}</div>
+      </div>
+    </td>
+    <td style="min-width:135px" class="mu">${r.ti}</td>
+    <td style="min-width:165px" class="mu ${r.cat === 'bmpa' ? 'highlight' : ''}">${r.st}</td>
+    <td style="min-width:155px" class="mu">${r.gp}</td>
+    <td style="min-width:72px;text-align:center"><span class="pill ${r.tp}">${r.th}</span></td>
+    <td style="min-width:200px" class="mu ${r.cat === 'bmpa' ? 'highlight' : ''}">${r.nt}</td>
+  </tr>`;
+}
+
+function getFiltered() {
+  const cat  = document.getElementById('fCat').value;
+  const thr  = document.getElementById('fThr').value;
+  const pri  = document.getElementById('fPri').value;
+  const srch = document.getElementById('fSrch').value.toLowerCase().trim();
+  return DATA.filter(r => {
+    if (r.cat === 'bmpa') return true;
+    if (cat  && r.cat !== cat) return false;
+    if (thr  && r.th  !== thr) return false;
+    if (pri  && r.pm  !== pri) return false;
+    if (srch) {
+      const hay = [r.product, r.th, r.pL, r.ti, r.st, r.gp, r.nt, r.uL, r.supL].join(' ').toLowerCase();
+      if (!hay.includes(srch)) return false;
+    }
+    return true;
+  });
+}
+
+function render() {
+  const rows  = getFiltered();
+  const comps = rows.filter(r => r.cat !== 'bmpa');
+  document.getElementById('k-tot').textContent = comps.length;
+  document.getElementById('k-hi').textContent  = comps.filter(r => r.th === 'High').length;
+  document.getElementById('k-md').textContent  = comps.filter(r => r.th === 'Medium').length;
+  document.getElementById('k-lo').textContent  = comps.filter(r => r.th === 'Low').length;
+  document.getElementById('k-fr').textContent  = comps.filter(r => r.pm === 'free' || r.pm === 'freemium').length;
+  document.getElementById('rowNote').textContent = `${comps.length} competitors + 1 BMPA reference entry displayed`;
+
+  let html = '';
+  for (const sec of SECS) {
+    const sr = rows.filter(r => r.cat === sec.id);
+    if (!sr.length) continue;
+    html += `
+      <div class="sec">
+        <div class="sh ${sec.cls}">
+          <span class="st">${sec.label}</span>
+          <span class="sd">${sec.desc}</span>
+          <span class="sc">${sr.length} entr${sr.length === 1 ? 'y' : 'ies'}</span>
+        </div>
+        <div class="ts">
+          <table>
+            <thead>
+              <tr>
+                <th>Product / URLs</th>
+                <th>Pricing &amp; Tx fee</th>
+                <th>TikTok integration</th>
+                <th>Competitive strength</th>
+                <th>Gap / Weakness</th>
+                <th style="text-align:center">Threat level</th>
+                <th>2026 Strategic notes</th>
+              </tr>
+            </thead>
+            <tbody>${sr.map(rowHTML).join('')}</tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+  document.getElementById('content').innerHTML = html;
+}
+
+['fCat', 'fThr', 'fPri', 'fSrch'].forEach(id =>
+  document.getElementById(id).addEventListener('input', render)
+);
+render();
+</script>
+</body>
+</html>
